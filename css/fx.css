@@ -1,0 +1,20 @@
+/* AIO — extra motion (js/fx.js). Only active when <html class="fx">. */
+.fx-bar { position: fixed; left: 0; top: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; z-index: 150; pointer-events: none; }
+.fx-ring { position: fixed; left: 0; top: 0; width: 40px; height: 40px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 160; opacity: 0; transition: opacity .3s, width .25s, height .25s, background .25s, margin .25s; will-change: transform; }
+.fx-ring.big { width: 40px; height: 40px; background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: transparent; }
+@media (hover: hover) and (pointer: fine) { .fx-ring { mix-blend-mode: multiply; } }
+.fx .wipe { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.2,.7,.1,1); }
+.fx .wipe.wipe-in { clip-path: inset(0 -2% 0 -2%); }
+.fx .about-photo { overflow: hidden; }
+.fx .about-photo img { will-change: transform; transform: scale(1.08); }
+.fx .btn { transition: transform .2s ease-out, background .3s, color .3s, border-color .3s; }
+.fx .service { position: relative; }
+.fx .service::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+.fx .service:hover::after { transform: scaleX(1); }
+.fx .tools li { transition: color .3s, -webkit-text-stroke-color .3s, transform .4s cubic-bezier(.2,.7,.1,1); }
+.fx .tools li:hover { color: var(--accent); -webkit-text-stroke-color: var(--accent); transform: translateX(10px); }
+.fx .card { transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+.fx .card:hover { transform: translateY(-8px); }
+.fx .footer-word { animation: fx-drift 9s ease-in-out infinite alternate; }
+@keyframes fx-drift { to { transform: translateX(2.5%); } }
+@media (prefers-reduced-motion: reduce) { .fx-bar, .fx-ring { display: none; } .fx .wipe { clip-path: none; } }
