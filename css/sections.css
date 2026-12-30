@@ -133,7 +133,7 @@
   transition: border-color 0.25s, background 0.25s;
 }
 .field textarea { resize: vertical; min-height: 7rem; }
-.field input::placeholder, .field textarea::placeholder { color: rgba(242, 239, 233, 0.35); }
+.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--fg) 40%, transparent); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
 .field [aria-invalid="true"] { border-color: var(--err); }
 .field select {
@@ -141,7 +141,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f2efe9' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 1rem center;
 }
-.field select option { background: #111; color: var(--fg); }
+.field select option { background: var(--bg-2); color: var(--fg); }
 .form-note { min-height: 1.4em; font-size: 0.9rem; color: var(--fg-dim); }
 .form-note.is-error { color: var(--err); }
 
