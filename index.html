@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+/* Premium motion mode (GSAP + Lenis). Off for reduced motion; removed again if the libraries fail to start. */
+(function(){var d=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("gsap");setTimeout(function(){if(!window.__aioMotion){d.classList.remove("gsap");var w=document.querySelector(".fx-wipe");if(w)w.remove()}},4500)}})();
+</script>
 <title>AIO | Om Raval — Independent Creative Studio</title>
 <meta name="description" content="AIO is an independent creative studio by Om Raval — visual storytelling, video editing, motion graphics, graphic design, photography and digital creativity." />
 <meta name="theme-color" content="#f5f4f0" />
@@ -23,9 +27,10 @@
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/sections.css" />
 <link rel="stylesheet" href="css/projects.css" />
-<link rel="stylesheet" href="css/fx.css" />
+<link rel="stylesheet" href="css/motion.css" />
 </head>
 <body>
+<div class="fx-wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -225,7 +230,10 @@
 </section>
 
 <script type="module" src="js/main.js"></script>
-<script type="module" src="js/fx.js"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/motion.js"></script>
 <noscript><p style="position:fixed;bottom:0;left:0;right:0;padding:12px;background:#f2efe9;color:#0a0a0a;text-align:center;font:14px sans-serif">AIO works best with JavaScript enabled. Contact: ravalom642@gmail.com</p></noscript>
 </body>
 </html>
