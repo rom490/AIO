@@ -105,6 +105,13 @@ function init() {
   const mq = $(".marquee-track"); if (mq) { const skew = gsap.quickTo(mq, "skewX", { duration: 0.4 }); lenis.on("scroll", ({ velocity }) => skew(Math.max(-8, Math.min(8, -velocity * 0.45)))); }
   $$(".service").forEach((s) => { s.classList.add("svc-line"); gsap.fromTo(s, { "--ln": 0 }, { "--ln": 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 92%", once: true } }); });
 
+  /* ---------- Showreel overlay ---------- */
+  const rb = $("#reelBtn"), ro = $("#reelOv"), rv = $("#reelVid");
+  const openReel = () => { ro.hidden = false; requestAnimationFrame(() => { ro.classList.add("open"); document.body.classList.add("no-scroll"); rv.play().catch(() => {}); }); };
+  const closeReel = () => { ro.classList.remove("open"); document.body.classList.remove("no-scroll"); rv.pause(); setTimeout(() => (ro.hidden = true), 800); };
+  rb?.addEventListener("click", openReel); $("#reelX")?.addEventListener("click", closeReel);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !ro.hidden) closeReel(); });
+
   /* ---------- Hover: magnetic buttons + cursor ring ---------- */
   if (fine) {
     $$(".btn, .menu-btn, .wa-fab, .link").forEach((b) => {

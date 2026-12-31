@@ -82,3 +82,21 @@ html.gsap .mobile-menu:not(.open) { clip-path: inset(0 0 100% 0); }
 .fw-c > span { display: inline-block; }
 .footer-word { font-size: 51vw !important; letter-spacing: -0.05em; margin-bottom: -.06em; }
 .fw-c { padding: 0 .045em .06em; margin-right: -.045em; }
+
+/* ---------- CSS 3D cube + showreel overlay ---------- */
+.reel-cube{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:90;display:flex;align-items:center;gap:.7rem;background:#0e0e10;color:#f5f4f0;border:0;border-radius:999px;padding:.45rem 1.1rem .45rem .5rem;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.reel-cube em{font:700 .7rem/1 var(--font-body,inherit);letter-spacing:.14em;text-transform:uppercase;font-style:normal}
+.cube3{width:30px;height:30px;position:relative;transform-style:preserve-3d;animation:cube3 6s linear infinite;margin:6px}
+.cube3 i{position:absolute;inset:0;font:900 17px/30px var(--font-display,Arial);font-style:normal;text-align:center;background:#e63e1a;color:#0e0e10;border:1px solid #0e0e10}
+.cube3 i:nth-child(2n){background:#f5f4f0}
+.cube3 i:nth-child(1){transform:translateZ(15px)}.cube3 i:nth-child(2){transform:rotateY(90deg) translateZ(15px)}.cube3 i:nth-child(3){transform:rotateY(180deg) translateZ(15px)}.cube3 i:nth-child(4){transform:rotateY(-90deg) translateZ(15px)}
+@keyframes cube3{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.reel-cube{perspective:300px}
+.reel-ov{position:fixed;inset:0;z-index:500;background:rgba(14,14,16,.92);display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,56px);clip-path:circle(0 at 40px calc(100% - 40px));transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.reel-ov.open{clip-path:circle(150% at 40px calc(100% - 40px))}
+.reel-ov[hidden]{display:none}
+.reel-ov video{max-width:100%;max-height:100%;width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-radius:1rem}
+.reel-x{position:absolute;top:14px;right:18px;background:none;border:0;color:#f5f4f0;font-size:2.4rem;line-height:1;cursor:pointer}
+@media (max-width:480px){.reel-cube em{display:none}.reel-cube{padding:.3rem}}
+@media (prefers-reduced-motion:reduce){.cube3{animation:none}.reel-ov{transition:none}}
+html:not(.gsap) .reel-cube{display:none}
