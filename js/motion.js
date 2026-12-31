@@ -94,7 +94,14 @@ function init() {
 
   /* ---------- Parallax: toolkit rows, footer word, marquee skew ---------- */
   const tools = $(".tools"); if (tools) gsap.fromTo(tools, { xPercent: 4 }, { xPercent: -4, ease: "none", scrollTrigger: { trigger: tools, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-  const fw = $(".footer-word"); if (fw) gsap.fromTo(fw, { yPercent: 45 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".footer", start: "top bottom", end: "bottom bottom", scrub: true } });
+  const fw = $(".footer-word"); if (fw) {
+    fw.innerHTML = [...fw.textContent].map((c) => `<span class="fw-c"><span>${c}</span></span>`).join("");
+    gsap.set(".fw-c > span", { yPercent: 105 });
+    gsap.to(".fw-c > span", { yPercent: 0, duration: 1.3, stagger: 0.09, ease: "expo.out", scrollTrigger: { trigger: ".footer", start: "top 75%", once: true } });
+  }
+  /* nav pill: hide on scroll down, show on scroll up */
+  const navEl = $("#nav"); let lastY = 0;
+  lenis.on("scroll", ({ scroll }) => { const d = scroll - lastY; if (Math.abs(d) > 6) { navEl.classList.toggle("nav-hide", d > 0 && scroll > 400 && !document.body.classList.contains("menu-open")); lastY = scroll; } });
   const mq = $(".marquee-track"); if (mq) { const skew = gsap.quickTo(mq, "skewX", { duration: 0.4 }); lenis.on("scroll", ({ velocity }) => skew(Math.max(-8, Math.min(8, -velocity * 0.45)))); }
   $$(".service").forEach((s) => { s.classList.add("svc-line"); gsap.fromTo(s, { "--ln": 0 }, { "--ln": 1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 92%", once: true } }); });
 
